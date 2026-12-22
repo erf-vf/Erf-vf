@@ -62,21 +62,6 @@ body::after {
   display: grid;
   place-items: center;
 }
-#skip {
-  position: absolute;
-  inset-block-end: 28px;
-  inset-inline: 0;
-  margin: auto;
-  width: max-content;
-  background: none;
-  border: 1px solid #333;
-  color: #aaa;
-  border-radius: 99px;
-  padding: 2px 18px;
-  font: inherit;
-  font-size: 0.85rem;
-  cursor: pointer;
-}
 @property --h {
   syntax: "<length>";
   inherits: false;
@@ -210,11 +195,15 @@ body::after {
   transition-delay: calc(var(--i, 0) * 110ms);
 }
 .ready .rise {
+  
   opacity: 1;
   transform: none;
   pointer-events: auto;
 }
 
+.name {
+  white-space: nowrap;
+}
 /* ---------- نوار بالا ---------- */
 .nav {
   position: fixed;
@@ -250,30 +239,75 @@ body::after {
   }
 }
 
-/* ---------- هیرو ---------- */
+/* ---------- هیرو: تصویر سمت چپ و معرفی سمت راست ---------- */
 .hero {
   position: relative;
   min-height: 100svh;
   overflow: hidden;
-  display: grid;
-  place-items: center;
-  padding: 96px 20px 64px;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+  padding: 120px clamp(24px, 8vw, 120px) 80px;
 }
-.hero-gif {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 13vh 9vw;
+
+/* عکس شخصی */
+.hero-image {
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  max-width: 480px;
+  justify-self: start;
+  align-self: center;
 }
-.hero-gif img {
-  max-height: 70svh;
+
+.hero-image img {
+  display: block;
+  width: 100%;
+  max-height: 72svh;
+  padding: 10%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center;
 }
+
+/* متن و دکمه‌ها */
 .hero-ui {
   position: relative;
-  width: min(1100px, 100%);
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  max-width: 620px;
+  justify-self: end;
   display: grid;
   gap: 14px;
+  direction: rtl;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding: 120px 24px 64px;
+  }
+
+  .hero-ui {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: 100%;
+  }
+
+  .hero-image {
+    grid-column: 1;
+    grid-row: 2;
+    width: min(100%, 360px);
+    justify-self: center;
+  }
+
+  .hero-image img {
+    max-height: none;
+  }
 }
 .hero-ui p {
   margin: 0;
@@ -515,7 +549,7 @@ h2 {
   border-radius: 20px;
   color: #fff;
 }
-.btn-wrap:hover{
+.btn-wrap:hover {
   background-color: #111;
 }
 
